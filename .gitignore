@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.log
+results/throughput_workers_backup.csv
+models/
