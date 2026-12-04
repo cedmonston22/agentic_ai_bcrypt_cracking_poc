@@ -1,9 +1,37 @@
-# Agentic AI scrypt Cracking
+# Agentic AI bcrypt Cracking
+
+_A mastery-course extension of Eric Yocam's agentic scrypt-cracking proof of concept, ported to bcrypt with true multiprocessing and throughput measurements. The original project and its author are credited below._
 
 <a href="https://lounge.ai/@ericyocam"><img src="https://lounge.ai/api/badge/ericyocam" alt="Eric Yocam on Lounge" height="28"></a>
 
 > **Educational use only.**  
 > This repository is intended to demonstrate password-hashing concepts, defensive security principles, and the computational impact of password-hardening parameters in a controlled environment. Do not use this code against systems, accounts, hashes, or credentials that you do not own or have explicit authorization to test.
+
+## bcrypt Extension (mastery project)
+
+This fork extends Eric Yocam's original scrypt proof of concept (credited above) to **bcrypt**, replaces the serial asyncio worker layer with **true multiprocessing**, and adds **throughput measurements** the original does not report. See [`WRITEUP.md`](WRITEUP.md) for the full analysis and results.
+
+**What this extension adds**
+
+- `target.py`, `candidates.py` — self-generated bcrypt target and NLTK guess list
+- `cracker.py`, `parallel_cracker.py` — serial and real-multiprocessing crackers
+- `benchmark.py`, `run_sweep.py`, `run_cost_sweep.py` — throughput measurement harness
+- `plot_results.py`, `results/` — scaling figures and the raw CSV
+- `llm.py`, `tools.py`, `agents.py` — local Qwen model, MCP server, and the coordinator/worker/verifier agents
+
+**Run it locally**
+
+```powershell
+pip install -r requirements.txt
+python -c "import nltk; nltk.download('words')"
+python agents.py          # the agentic demo (coordinator -> workers -> verifier)
+python run_sweep.py       # the worker-count benchmark
+python plot_results.py    # regenerate the figures
+```
+
+> Educational use only: the crackers are only ever run against a self-generated test hash.
+
+---
 
 ## Overview
 
